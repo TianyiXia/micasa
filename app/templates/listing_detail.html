@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}{{ listing.address }} - Micasa{% endblock %}
+
+{% block content %}
+<div class="listing-detail">
+    <div class="listing-header">
+        <h2>{{ listing.address }}</h2>
+        <div class="header-right">
+            {% if listing.price %}
+            <div class="price">${{ "{:,}".format(listing.price) }}</div>
+            {% endif %}
+            <span class="status status-{{ listing.status.lower() }}">{{ listing.status }}</span>
+        </div>
+    </div>
+
+    <div class="listing-stats">
+        {% if listing.price %}
+        <div class="stat-card">
+            <div class="stat-label">Price</div>
+            <div class="stat-value">${{ "{:,}".format(listing.price) }}</div>
+        </div>
+        {% endif %}
+
+        <div class="stat-card">
+            <div class="stat-label">Bedrooms</div>
+            <div class="stat-value">{{ listing.bedrooms }}</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Bathrooms</div>
+            <div class="stat-value">{{ listing.bathrooms }}</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Square Feet</div>
+            <div class="stat-value">{{ "{:,}".format(listing.sqft) }}</div>
+        </div>
+
+        {% if listing.price_per_sqft %}
+        <div class="stat-card">
+            <div class="stat-label">Price/Sqft</div>
+            <div class="stat-value">${{ listing.price_per_sqft }}</div>
+        </div>
+        {% endif %}
+
+        <div class="stat-card">
+            <div class="stat-label">Lot Size</div>
+            <div class="stat-value">{{ "{:,}".format(listing.lot_size) }} sq ft</div>
+        </div>
+    </div>
+
+    {% if listing.description %}
+    <div class="listing-description">
+        <h3>Description</h3>
+        <p>{{ listing.description }}</p>
+    </div>
+    {% endif %}
+
+    <div class="listing-info">
+        <h3>Property Details</h3>
+        <div class="info-grid">
+            <div class="info-row">
+                <span class="info-label">Address:</span>
+                <span class="info-value">{{ listing.address }}</span>
+            </div>
+            {% if listing.property_type %}
+            <div class="info-row">
+                <span class="info-label">Property Type:</span>
+                <span class="info-value">{{ listing.property_type }}</span>
+            </div>
+            {% endif %}
+            {% if listing.year_built %}
+            <div class="info-row">
+                <span class="info-label">Year Built:</span>
+                <span class="info-value">{{ listing.year_built }}</span>
+            </div>
+            {% endif %}
+            {% if listing.hoa_fees %}
+            <div class="info-row">
+                <span class="info-label">HOA Fees:</span>
+                <span class="info-value">${{ "{:,}".format(listing.hoa_fees) }}/month</span>
+            </div>
+            {% endif %}
+            {% if listing.days_on_market %}
+            <div class="info-row">
+                <span class="info-label">Days on Market:</span>
+                <span class="info-value">{{ listing.days_on_market }}</span>
+            </div>
+            {% endif %}
+            {% if listing.mls_number %}
+            <div class="info-row">
+                <span class="info-label">MLS Number:</span>
+                <span class="info-value">{{ listing.mls_number }}</span>
+            </div>
+            {% endif %}
+            <div class="info-row">
+                <span class="info-label">Status:</span>
+                <span class="info-value">{{ listing.status }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Listing ID:</span>
+                <span class="info-value">{{ listing.id }}</span>
+            </div>
+            {% if listing.redfin_url %}
+            <div class="info-row">
+                <span class="info-label">Original Listing:</span>
+                <span class="info-value"><a href="{{ listing.redfin_url }}" target="_blank">View on Redfin</a></span>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="actions">
+        <a href="/" class="btn btn-secondary">Back to Home</a>
+    </div>
+</div>
+{% endblock %}

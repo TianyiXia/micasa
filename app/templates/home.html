@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Micasa - Home{% endblock %}
+
+{% block content %}
+<div class="home">
+    <h2>Welcome to Micasa</h2>
+    <p>Your simplified real estate listing platform</p>
+
+    <div class="sample-listings">
+        <h3>Sample Listings (Stage 1 - Mock Data)</h3>
+        <ul>
+            <li>
+                <a href="/listings/123e4567-e89b-12d3-a456-426614174000">
+                    123 Main Street, San Francisco, CA 94102
+                </a>
+            </li>
+            <li>
+                <a href="/listings/123e4567-e89b-12d3-a456-426614174001">
+                    456 Oak Avenue, Palo Alto, CA 94301
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
